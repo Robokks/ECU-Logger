@@ -1,0 +1,30 @@
+name: Android APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Decoder test
+        run: |
+          mkdir -p /tmp/ecu-test
+          javac -d /tmp/ecu-test app/src/main/java/dev/fzconnect/Protocol.java tests/ProtocolTest.java
+          java -cp /tmp/ecu-test ProtocolTest
+      - name: Build APK
+        run: gradle --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ECU-Logger-Android
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
