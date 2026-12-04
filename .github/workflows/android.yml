@@ -19,9 +19,12 @@ jobs:
       - name: Decoder test
         run: |
           mkdir -p /tmp/ecu-test
-          javac -d /tmp/ecu-test app/src/main/java/dev/fzconnect/Protocol.java tests/ProtocolTest.java
+          javac -d /tmp/ecu-test app/src/main/java/dev/fzconnect/Protocol.java app/src/main/java/dev/fzconnect/RideHistory.java tests/ProtocolTest.java tests/RideHistoryTest.java
           java -cp /tmp/ecu-test ProtocolTest
+          java -cp /tmp/ecu-test RideHistoryTest
       - name: Build APK
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
