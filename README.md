@@ -7,3 +7,6 @@ Candidate 0x56 / TLV 0x023E byte 23 (U8, 0.01 mL/s/count), valid checksum and ex
 
 ## v0.8
 Independent app-local Trip 1 / Trip 2, persistent per paired device, based on CCU odometer in 0.1 km increments. Reset requires a fresh valid odometer and never changes the motorcycle. Standard CCU firmware revision (GATT 180A/2A26) is read once after live telemetry starts if readable; unavailable if not exposed. No firmware updates, proprietary commands or safety system control.
+
+## v0.9 read-only firmware explorer
+Enumerates GATT services, characteristics, descriptors, properties; reports standard DIS, Nordic Secure DFU, Automation IO and UART discovery. Reads only manufacturer/model/hardware/firmware/software revision characteristics in standard DIS, sequentially after successful notification subscription, independent of telemetry. Aborts remaining reads on timeout. Export TXT via ECU tab. Does not activate DFU, issue proprietary UART commands, retrieve flash or change security state. Engine ECU firmware and E-Lock capability remain unverified.
