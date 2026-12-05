@@ -4,3 +4,6 @@ Google Maps SDK integration: configure a restricted Android Maps SDK API key as 
 
 ## v0.7 fuel estimates
 Candidate 0x56 / TLV 0x023E byte 23 (U8, 0.01 mL/s/count), valid checksum and expected packet layout required. Instant km/L = speed/(raw × 0.036). Optional L/100 km unit. Integrate only adjacent samples at most 1 second apart, no extrapolation across disconnects; trip average hidden under 90% fuel time coverage. CSV appends five estimated fuel fields without changing earlier columns. Older recordings are reprocessed from raw HEX. Tank feedback remains manual, and candidate scale requires further bike validation. No changes to BLE commands.
+
+## v0.8
+Independent app-local Trip 1 / Trip 2, persistent per paired device, based on CCU odometer in 0.1 km increments. Reset requires a fresh valid odometer and never changes the motorcycle. Standard CCU firmware revision (GATT 180A/2A26) is read once after live telemetry starts if readable; unavailable if not exposed. No firmware updates, proprietary commands or safety system control.

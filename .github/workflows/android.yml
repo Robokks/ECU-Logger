@@ -19,10 +19,11 @@ jobs:
       - name: Decoder test
         run: |
           mkdir -p /tmp/ecu-test
-          javac -d /tmp/ecu-test app/src/main/java/dev/fzconnect/Protocol.java app/src/main/java/dev/fzconnect/FuelMeter.java app/src/main/java/dev/fzconnect/RideHistory.java tests/ProtocolTest.java tests/RideHistoryTest.java tests/FuelMeterTest.java
+          javac -d /tmp/ecu-test app/src/main/java/dev/fzconnect/Protocol.java app/src/main/java/dev/fzconnect/FuelMeter.java app/src/main/java/dev/fzconnect/RideHistory.java tests/ProtocolTest.java tests/RideHistoryTest.java tests/FuelMeterTest.java app/src/main/java/dev/fzconnect/TripMeters.java tests/TripMetersTest.java
           java -cp /tmp/ecu-test ProtocolTest
           java -cp /tmp/ecu-test RideHistoryTest
           java -cp /tmp/ecu-test FuelMeterTest
+          java -cp /tmp/ecu-test TripMetersTest
       - name: Build APK
         env:
           MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
